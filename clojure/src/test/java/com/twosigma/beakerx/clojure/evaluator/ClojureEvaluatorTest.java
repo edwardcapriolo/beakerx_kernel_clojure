@@ -7,8 +7,8 @@ import com.twosigma.beakerx.evaluator.EvaluatorBaseTest;
 import com.twosigma.beakerx.evaluator.EvaluatorTest;
 import com.twosigma.beakerx.evaluator.MagicCommandAutocompletePatternsMock;
 import com.twosigma.beakerx.evaluator.TempFolderFactory;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 
 import static com.twosigma.beakerx.evaluator.EvaluatorTest.KERNEL_PARAMETERS;
 import static com.twosigma.beakerx.evaluator.EvaluatorTest.getTestTempFolderFactory;
@@ -18,7 +18,7 @@ public class ClojureEvaluatorTest extends EvaluatorBaseTest {
 
   private static BaseEvaluator evaluator;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpClass() throws Exception {
     evaluator = new ClojureEvaluator("id",
             "sid",
@@ -31,7 +31,7 @@ public class ClojureEvaluatorTest extends EvaluatorBaseTest {
             new BxInspectMock());
   }
 
-  @AfterClass
+  @AfterAll
   public static void tearDown() throws Exception {
     evaluator.exit();
   }

@@ -39,7 +39,7 @@ import com.twosigma.beakerx.message.Message;
 import com.twosigma.beakerx.widget.BeakerxPlot;
 import com.twosigma.beakerx.widget.TestWidgetUtils;
 import org.assertj.core.api.Assertions;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Map;

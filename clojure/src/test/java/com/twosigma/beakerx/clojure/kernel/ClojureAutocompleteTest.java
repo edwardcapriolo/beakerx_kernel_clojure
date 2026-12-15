@@ -24,10 +24,10 @@ import com.twosigma.beakerx.evaluator.EvaluatorTest;
 import com.twosigma.beakerx.evaluator.MagicCommandAutocompletePatternsMock;
 import com.twosigma.beakerx.kernel.KernelManager;
 import org.assertj.core.api.Assertions;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static com.twosigma.beakerx.evaluator.EvaluatorTest.KERNEL_PARAMETERS;
 import static com.twosigma.beakerx.evaluator.TestBeakerCellExecutor.cellExecutor;
@@ -35,7 +35,7 @@ import static com.twosigma.beakerx.evaluator.TestBeakerCellExecutor.cellExecutor
 public class ClojureAutocompleteTest {
   private static ClojureEvaluator clojureEvaluator;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpClass() throws Exception {
     clojureEvaluator = new ClojureEvaluator(
             "id",
@@ -50,13 +50,13 @@ public class ClojureAutocompleteTest {
     );
   }
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     ClojureKernelMock kernel = new ClojureKernelMock("id", clojureEvaluator);
     KernelManager.register(kernel);
   }
 
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     clojureEvaluator.exit();
     KernelManager.register(null);

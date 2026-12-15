@@ -74,7 +74,7 @@ setup_args = dict(
             'kernel/*/kernel.json'
         ]
     },
-    python_requires='>=3',
+    python_requires='>=3.12',
     zip_safe=False,
     include_package_data=True,
     packages=find_packages(),

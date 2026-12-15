@@ -21,10 +21,10 @@ import com.twosigma.beakerx.message.Header;
 import com.twosigma.beakerx.message.Message;
 import com.twosigma.beakerx.message.MessageFactoryMock;
 import org.assertj.core.api.Assertions;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.Serializable;
 import java.util.Map;
@@ -37,18 +37,18 @@ public class ClojureKernelInfoHandlerTest {
   private static ClojureKernelMock kernel;
   private static ClojureKernelInfoHandler handler;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpClass() throws Exception {
     kernel = new ClojureKernelMock();
     handler = new ClojureKernelInfoHandler(kernel);
   }
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     message = MessageFactoryMock.createMessage();
   }
 
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     kernel.clearSentMessages();
   }
