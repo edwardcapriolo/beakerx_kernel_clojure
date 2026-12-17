@@ -1,0 +1,65 @@
+/*
+ *  Copyright 2017 TWO SIGMA OPEN SOURCE, LLC
+ *
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at
+ *
+ *         http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ */
+
+package io.teknek.bunson.clojure.handlers;
+
+import io.teknek.bunson.MessageFactoryTestMock;
+import io.teknek.bunson.clojure.kernel.ClojureKernelMock;
+import io.teknek.bunson.handler.Handler;
+import io.teknek.bunson.kernel.comm.TargetNamesEnum;
+import io.teknek.bunson.message.Message;
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+public class ClojureCommOpenHandlerTest {
+
+  private ClojureKernelMock kernel;
+  private ClojureCommOpenHandler commOpenHandler;
+  private String targetName = TargetNamesEnum.KERNEL_CONTROL_CHANNEL.getTargetName();
+
+  @BeforeEach
+  public void setUp() {
+    kernel = new ClojureKernelMock();
+    commOpenHandler = new ClojureCommOpenHandler(kernel);
+  }
+
+  @Test
+  public void handleMessage_shouldSendShellSocketMessage() throws Exception {
+    //given
+    Message message = MessageFactoryTestMock.initOpenMessage();
+    //when
+    commOpenHandler.handle(message);
+    //then
+    Assertions.assertThat(kernel.getSentMessages()).isNotEmpty();
+  }
+
+  @Test
+  public void getControlHandlersWithEmptyString_returnEmptyHandlersArray() throws Exception {
+    //when
+    Handler<Message>[] handlers = commOpenHandler.getKernelControlChanelHandlers("");
+    //then
+    Assertions.assertThat(handlers).isEmpty();
+  }
+
+  @Test
+  public void getControlHandlersWithTargetName_returnNotEmptyHandlersArray() throws Exception {
+    //when
+    Handler<Message>[] handlers = commOpenHandler.getKernelControlChanelHandlers(targetName);
+    //then
+    Assertions.assertThat(handlers).isNotEmpty();
+  }
+}

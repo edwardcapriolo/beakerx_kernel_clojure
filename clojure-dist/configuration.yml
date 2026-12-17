@@ -1,4 +1,4 @@
-name: beakerx_kernel_clojure
+name: bunson_kernel_clojure
 channels:
   - conda-forge
 dependencies:

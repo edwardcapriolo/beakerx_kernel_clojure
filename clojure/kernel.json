@@ -1,6 +1,6 @@
 {
   "argv": [
-    "java", "-cp", ${PATH}, "com.twosigma.beakerx.clojure.kernel.Clojure",  "{connection_file}"
+    "java", "-cp", ${PATH}, "io.teknek.bunson.clojure.kernel.Clojure",  "{connection_file}"
   ],
   "display_name": "Clojure",
   "language": "clojure",

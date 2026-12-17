@@ -21,7 +21,7 @@ apply plugin: 'application'
 ext.kernelIdName = 'clojure'
 
 application {
-    mainClass = 'com.twosigma.beakerx.clojure.kernel.Clojure'
+    mainClass = 'io.teknek.bunson.clojure.kernel.Clojure'
 }
 
 configurations {
@@ -33,14 +33,14 @@ repositories {
 }
 
 dependencies {
-    implementation "com.twosigma:beakerx-kernel-base:$beakerxVersion"
+    implementation "io.teknek.bunson:bunson-kernel-base:$bunsonVersion"
     implementation 'com.github.jupyter:jvm-repr:0.3.1'
     implementation 'org.clojure:clojure:1.9.0'
     implementation 'com.cemerick:pomegranate:0.3.1'
 
-    runtimetools "com.twosigma:beakerx-runtimetools:$beakerxVersion"
+    runtimetools "io.teknek.bunson:bunson-runtimetools:$bunsonVersion"
 
-    testImplementation "com.twosigma:beakerx-kernel-base-test:$beakerxVersion"
+    testImplementation "io.teknek.bunson:bunson-kernel-base-test:$bunsonVersion"
     testImplementation platform('org.junit:junit-bom:6.1.3')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -74,9 +74,9 @@ jar {
 publishing {
     publications {
         maven(MavenPublication) {
-            groupId 'com.twosigma'
-            artifactId 'beakerx-kernel-clojure'
-            version "$beakerxVersion"
+            groupId 'io.teknek.bunson'
+            artifactId 'bunson-kernel-clojure'
+            version "$bunsonVersion"
 
             from components.java
         }
@@ -86,11 +86,11 @@ publishing {
 task copyDependencies(type: Copy) {
     from configurations.runtimeClasspath
     from jar
-    into new File('../clojure-dist/beakerx_clojure/kernel/', 'lib')
+    into new File('../clojure-dist/bunson_clojure/kernel/', 'lib')
 }
 task copyStaticContent(type: Copy) {
     from '.'
-    into new File('../clojure-dist/beakerx_clojure/kernel/', '')
+    into new File('../clojure-dist/bunson_clojure/kernel/', '')
     include '*.png'
     include 'kernel.json'
 }
@@ -102,7 +102,7 @@ jar.finalizedBy copyStaticContent
 task copyRuntimetools(type: Copy) {
     from configurations.runtimetools
     from jar
-    into new File('../clojure-dist/beakerx_clojure/kernel/', 'ext')
-    include 'beakerx-runtimetools*.jar'
+    into new File('../clojure-dist/bunson_clojure/kernel/', 'ext')
+    include 'bunson-runtimetools*.jar'
 }
 jar.finalizedBy copyRuntimetools

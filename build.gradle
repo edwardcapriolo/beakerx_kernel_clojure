@@ -30,8 +30,9 @@ subprojects {
     apply plugin: 'maven-publish'
 
     ext {
-        beakerxVersion = "2.0-SNAPSHOT"
+        bunsonVersion = providers.gradleProperty('releaseVersion').getOrElse("2.0-SNAPSHOT")
     }
+    apply plugin: 'signing'
 
     def buildJavaVersion = providers.gradleProperty('javaVersion').map { it.toInteger() }.getOrElse(25)
 
@@ -39,6 +40,8 @@ subprojects {
         toolchain {
             languageVersion = JavaLanguageVersion.of(buildJavaVersion)
         }
+        withSourcesJar()
+        withJavadocJar()
     }
 
     tasks.withType(JavaCompile).configureEach {
@@ -52,5 +55,57 @@ subprojects {
     tasks.register('install') {
         dependsOn 'build'
         dependsOn 'publishToMavenLocal'
+    }
+
+    publishing {
+        repositories {
+            maven {
+                name = 'releaseBundle'
+                url = rootProject.layout.buildDirectory.dir('release-repository')
+            }
+        }
+        publications.withType(MavenPublication).configureEach {
+            pom {
+                name = project.name
+                description = "Bunson JVM kernel support: ${project.name}"
+                url = 'https://openj.ai/bunson.html'
+                licenses { license {
+                    name = 'The Apache License, Version 2.0'
+                    url = 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+                    distribution = 'repo'
+                } }
+                developers { developer {
+                    id = 'bunson-maintainers'
+                    name = 'Bunson Maintainers'
+                } }
+                scm {
+                    url = 'https://github.com/edwardcapriolo/bunson_kernel_clojure'
+                    connection = 'scm:git:git://github.com/edwardcapriolo/bunson_kernel_clojure.git'
+                    developerConnection = 'scm:git:ssh://github.com/edwardcapriolo/bunson_kernel_clojure.git'
+                }
+            }
+        }
+    }
+
+    if (providers.gradleProperty('releaseVersion').isPresent()
+            && !Boolean.parseBoolean(System.getProperty('gpg.skip', 'false'))) {
+        signing {
+            useGpgCmd()
+            sign publishing.publications
+        }
+    }
+}
+
+tasks.register('releaseBundle', Zip) {
+    def releaseVersion = providers.gradleProperty('releaseVersion')
+    dependsOn subprojects.collect { "${it.path}:publishAllPublicationsToReleaseBundleRepository" }
+    dependsOn tasks.named('clean')
+    archiveFileName = releaseVersion.map { "bunson-maven-${it}.zip" }.orElse('bunson-maven-release.zip')
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from layout.buildDirectory.dir('release-repository')
+    doFirst {
+        if (!releaseVersion.isPresent() || releaseVersion.get().endsWith('-SNAPSHOT')) {
+            throw new GradleException('Use -PreleaseVersion=... with a non-SNAPSHOT release version')
+        }
     }
 }

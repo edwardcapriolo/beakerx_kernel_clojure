@@ -7,12 +7,19 @@
 /build/
 */build/
 */out/
+**/reports/
+**/test-results/
+*.log
 
 # Python
 *.py[cod]
 __pycache__/
 
 *.egg-info/
+.venv/
+venv/
+*.swp
 
-clojure-dist/beakerx_clojure/kernel/*
+clojure-dist/bunson_clojure/kernel/*
+clojure-dist/beakerx_clojure/
 clojure-dist/dist

@@ -16,16 +16,16 @@
 
 <img width="900" alt="banner" src="https://user-images.githubusercontent.com/963093/34594978-31d70312-f1a2-11e7-861c-705a9e932c3c.png">
 
-# BeakerX: Beaker extensions for Jupyter - Clojure kernel
+# Bunson: Bunson extensions for Jupyter - Clojure kernel
 
-BeakerX is a collection of JVM kernels and interactive widgets for
+Bunson is a collection of JVM kernels and interactive widgets for
 plotting, tables, autotranslation, and other extensions to Jupyter
 Notebook.
 
-This repository contains BeakerX kernel for Clojure.
+This repository contains Bunson kernel for Clojure.
 
 Please check the main repositoy for further informations:
-[beakerx](https://github.com/twosigma/beakerx)
+[bunson](https://github.com/twosigma/bunson)
 
 
 ### Build and Install (linux and mac)
@@ -38,9 +38,9 @@ Please check the main repositoy for further informations:
 
 ```
 cd ./clojure-dist
-conda env create -n beakerx -f configuration.yml
-conda activate beakerx # For conda versions prior to 4.6, run: source activate beakerx
+conda env create -n bunson -f configuration.yml
+conda activate bunson # For conda versions prior to 4.6, run: source activate bunson
 (pip install -r requirements.txt --verbose)
-beakerx_kernel_clojure install
+bunson_kernel_clojure install
 cd ..
 ```

@@ -34,13 +34,13 @@ cmdclass = create_cmdclass(develop_wrappers=[
 cmdclass['java'] = run_gradle(cmd='install', skip_tests=False)
 
 setup_args = dict(
-    name='beakerx_kernel_clojure',
-    description='BeakerX: Beaker Extensions for Jupyter Notebook',
-    long_description='BeakerX: Beaker Extensions for Jupyter Notebook',
-    version=get_version(os.path.join('beakerx_clojure', '_version.py')),
+    name='bunson_kernel_clojure',
+    description='Bunson: Bunson Extensions for Jupyter Notebook',
+    long_description='Bunson: Bunson Extensions for Jupyter Notebook',
+    version=get_version(os.path.join('bunson_clojure', '_version.py')),
     author='Two Sigma Open Source, LLC',
-    author_email='beakerx-feedback@twosigma.com',
-    url='http://beakerx.com',
+    author_email='bunson-feedback@twosigma.com',
+    url='http://bunson.com',
     keywords=[
         'ipython',
         'jupyter',
@@ -66,11 +66,11 @@ setup_args = dict(
     ],
     entry_points={
         'console_scripts': [
-            'beakerx_kernel_clojure = beakerx_clojure:run'
+            'bunson_kernel_clojure = bunson_clojure:run'
         ]
     },
     package_data={
-        'beakerx_clojure': [
+        'bunson_clojure': [
             'kernel/*/kernel.json'
         ]
     },

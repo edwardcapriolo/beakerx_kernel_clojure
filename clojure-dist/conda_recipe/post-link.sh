@@ -1,4 +1,4 @@
 {
-  # Run BeakerX install script
-  "${PREFIX}/bin/beakerx_kernel_clojure" "install"
+  # Run Bunson install script
+  "${PREFIX}/bin/bunson_kernel_clojure" "install"
 } >> "${PREFIX}/.messages.txt" 2>&1

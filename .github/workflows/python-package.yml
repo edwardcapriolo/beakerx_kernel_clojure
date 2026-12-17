@@ -40,40 +40,40 @@ jobs:
     - name: Verify conda version
       shell: bash -l {0}
       run: conda --version
-    - name: Checkout beakerx_kernel_base repo
+    - name: Checkout bunson_kernel_base repo
       uses: actions/checkout@v4
       with:
-        repository: twosigma/beakerx_kernel_base
-        path: beakerx_kernel_base
-    - name: Build BeakerX Kernel Base
+        repository: twosigma/bunson_kernel_base
+        path: bunson_kernel_base
+    - name: Build Bunson Kernel Base
       run: |
-        cd $GITHUB_WORKSPACE/beakerx_kernel_base
+        cd $GITHUB_WORKSPACE/bunson_kernel_base
         chmod +x gradlew
         ./gradlew install
     - name: Update conda package
       shell: bash -l {0}
       run: |
         cd clojure-dist
-        conda env create -n beakerx -f configuration.yml
-    - name: Build BeakerX Clojure Kernel
+        conda env create -n bunson -f configuration.yml
+    - name: Build Bunson Clojure Kernel
       shell: bash -l {0}
       run: |
         chmod +x gradlew
         cd clojure-dist
-        conda activate beakerx
+        conda activate bunson
         pip install -r requirements.txt --verbose
-        beakerx_kernel_clojure install
-    - name: Checkout beakerx_tests repo
+        bunson_kernel_clojure install
+    - name: Checkout bunson_tests repo
       uses: actions/checkout@v4
       with:
-        repository: twosigma/beakerx_tests
-        path: beakerx_tests 
+        repository: twosigma/bunson_tests
+        path: bunson_tests 
     - name: Run e2e tests (Clojure kernel)
       shell: bash -l {0}
       run: |
-        cd $GITHUB_WORKSPACE/beakerx_tests/autotests
+        cd $GITHUB_WORKSPACE/bunson_tests/autotests
         chmod +x gradlew
-        conda activate beakerx
+        conda activate bunson
         pip install psutil
         python ci_tests.py --app=lab --tst=clojure.*
     - name: Publish Test Report
